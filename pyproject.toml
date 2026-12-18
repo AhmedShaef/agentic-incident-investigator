@@ -1,0 +1,50 @@
+[project]
+name = "agentic-incident-investigator"
+version = "0.1.0"
+description = "Evidence-driven multi-agent AI system for incident investigation"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+license = { text = "Apache-2.0" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/incident_investigator"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "B",
+    "UP",
+    "SIM",
+    "RUF",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
