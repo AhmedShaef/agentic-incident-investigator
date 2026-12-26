@@ -3,7 +3,11 @@ name = "agentic-incident-investigator"
 version = "0.1.0"
 description = "Evidence-driven multi-agent AI system for incident investigation"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = [
+    "joblib>=1.6.0",
+    "numpy>=2.5.5",
+    "scikit-learn>=1.10.0",
+]
 license = { text = "Apache-2.0" }
 
 [build-system]
